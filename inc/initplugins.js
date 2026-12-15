@@ -79,11 +79,11 @@ var mrgIconLayersDir = './img/iconLayers/';
 var mrgIconLayersControl = new L.control.iconLayers([
         {title: mrgTxtImgL_MNK, 
          layer: mrgLayerMapnik, 
-		icon: mrgIconLayersDir + 'map.jpg' // 80x80 icon
+		 icon: mrgIconLayersDir + 'map.jpg' // 80x80 icon
         },
         {title: mrgTxtImgL_MBSt, 
-         layer: mrgLayerMapBoxSat, 
-		icon: mrgIconLayersDir + 'sat.jpg' 
+         layer: mrgLayerEsriSat, 
+		 icon: mrgIconLayersDir + 'sat.jpg' 
         }
     ], {
         position: 'bottomright',
@@ -140,7 +140,7 @@ function mrgTratamentSideBySideIBGE(Camada){
 	 mrgSideBySideControlFg = Camada;
 	 mrgSideBySideControlBk = mrgLayerMapnik;	
 }
-function mrgTratamentSideBySideNormal(Camada){ //deprecated
+function mrgTratamentSideBySideNormal(Camada){ //deprecated (fora de uso)
 	 mrgLayerMapBoxSat.addTo(map);
 	 mrgSideBySideControlFg = Camada;
 	 mrgSideBySideControlBk = mrgLayerMapBoxSat;
@@ -157,9 +157,9 @@ var mrgFunctionBtnCompare = function(){
 				 mrgSideBySideControlBk = mrgLayerMapnik;			
 			break;
 			case mrgLayerEsriSat:									
-				 mrgLayerMapBoxSat.addTo(map);
+				 mrgLayerMapnik.addTo(map);
 				 mrgSideBySideControlFg = mrgLayerEsriSat;
-				 mrgSideBySideControlBk = mrgLayerMapBoxSat;			
+				 mrgSideBySideControlBk = mrgLayerMapnik;			
 			break;
 			case mrgLayerIBGEr:						//Background será OSM!
 				 mrgTratamentSideBySideIBGE(mrgActiveLayer);
