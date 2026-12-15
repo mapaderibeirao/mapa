@@ -1,4 +1,4 @@
-var ThunderforestAPIKey = '8c44f9f9817f4c8faeb76a930142683f';
+var ThunderforestAPIKey = 'token';
 var mrgMapOnClickAddLock = false;  //Ao clicar surge um marcador. Bloqueia para não criar mais.
 var mrgMapHasCluster = false;  //Controla se está usando o crontrole de cluster
 var mrgURLBoletimCOVID = 'https://wp.me/p8DR6g-166';
@@ -12,7 +12,7 @@ var mrgOverlaysArray = [];		 //Todas as camadas overlay serão guardadas aqui
 var mrgAtribuicao = L.control.attribution({prefix: mrgTxtAtribuicao});
 var map = L.map('mapdiv',{attributionControl: false}); //Cria o mapa
 mrgAtribuicao.addTo(map); 
-map.options.maxZoom = 19; 
+map.options.maxZoom = 21; 
 map.setView(mrgLatLonInicial, 12);
 
 var hash = new L.Hash(map);	//inicializa o plugin de URL aqui
@@ -20,15 +20,24 @@ var hash = new L.Hash(map);	//inicializa o plugin de URL aqui
 //Inicializa layers	
 var attrIBGE = '<a href="https://github.com/tmpsantos/IBGETools" title="IBGETools" >IBGETools</a> | <a href="ftp://geoftp.ibge.gov.br/mapas_estatisticos/censo_2010/mapas_de_setores_censitarios" title="Mapas de Setores Censitários" >Mapas de Setores Censitários (2010)</a> by <a href="http://www.ibge.gov.br/" title="IBGE" >IBGE</a> | hospedado por <a href="https://www.mapbox.com/" title="MapBox" >MapBox</a> &copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'; 	
 var mrgLayerMapnik = L.tileLayer.provider('OpenStreetMap.Mapnik').addTo(map);
-var mrgLayerEsriSat =  L.tileLayer.provider('Esri.WorldImagery'); 
-var mrgLayerMapBoxSat = L.tileLayer.provider('MapBox', {id: 'mapbox.satellite',accessToken: 'pk.eyJ1IjoicHJvamV0b3JnbSIsImEiOiJqeVpremF3In0.SCxZ4ah9ZKxWcELgsKQyWA'});
+//var mrgLayerEsriSat =  L.tileLayer.provider('Esri.WorldImagery'); 
+var mrgLayerEsriSat = L.tileLayer.provider(
+    'Esri.WorldImagery',
+    {
+        maxNativeZoom: 18,
+        maxZoom: 21
+    }
+);
+
+var mrgLayerMapBoxSat = L.tileLayer.provider('MapBox', {id: 'mapbox.satellite',accessToken: 'token'});
+
 
 var mrgLayerIBGEr = L.tileLayer('https://{s}.tiles.mapbox.com/v3/tmpsantos.i00mo1kj/{z}/{x}/{y}.png', {attribution: attrIBGE} );
 var mrgLayerIBGEu = L.tileLayer('https://{s}.tiles.mapbox.com/v3/tmpsantos.hgda0m6h/{z}/{x}/{y}.png', {attribution: attrIBGE} );
 
 var mrgActiveLayer = mrgLayerMapnik; //Layer atual inicial
 var mrgSideBySideControlFg = mrgLayerMapnik; //Layer inicial
-var mrgSideBySideControlBk = mrgLayerMapBoxSat; //Layer inicial
+var mrgSideBySideControlBk = mrgLayerEsriSat; //Layer inicial
 var mrgSideBySideActive = false;
 var mrgURLBaseMapasGEOJSON = 'https://raw.githubusercontent.com/mapaderibeirao/mapas/master/';
 var mrgBaseDir = GetCurrentDir();
